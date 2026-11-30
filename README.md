@@ -15,16 +15,15 @@ Then the shape import and Second Life's own uploader, with the settings ConvaSL 
 <img src="screenshots/03-second-life-upload.png" width="520" alt="Second Life Upload Model dialog, Rigging tab, Include skin weight and Include joint positions ticked">
 
 > [!IMPORTANT]
-> **Using the default *Avatar — adult / teen standard* export? Follow the order:**
-> **1.** *Orientation & size* → **Fit height** before rigging. **2.** Auto-rig.
-> **3.** Export as *Avatar — adult / teen standard* and press **Shape .xml…** to save the `<name>_shape.xml`
-> next to the `.dae`. **4.** In Firestorm: wear a modifiable shape, **Edit Shape → Import…** that
-> `_shape.xml`, **Save**, then upload the `.dae` with **Include skin weight** ticked and
-> **Include joint positions OFF**.
-> With those steps it scales correctly. Skip the fit-height or the shape import and the mesh lands too
-> big, too small or offset. **Animesh** and **child / baby / custom scale** need no shape — upload those
-> with **Include skin weight** *and* **Include joint positions** ticked (plus *Lock scale if joint
-> position defined* in the uploader).
+> **Which export do you need?**
+> **Avatar — SL standard body** (the normal choice) uses SL's own skeleton: tick *Include skin weight* and leave
+> *Include joint positions* **OFF**. Keep **Body proportions › Fit SL skeleton · no shape file** and nothing
+> else is needed; the uploader preview and the in-world result match.
+> Pick **Character's own · wear shape** only if the avatar must keep its exact proportions: *Orientation & size*
+> → **Fit height** before rigging, then press **Shape .xml…** to save `<name>_shape.xml` next to the `.dae`, and
+> import it in Firestorm (**Edit Shape → Import…**, **Save**).
+> **Avatar — exact size** and **Animesh** carry joint positions: tick *Include skin weight*, *Include joint
+> positions* and *Lock scale if joint position defined*; no shape file is needed.
 
 ## Download
 
@@ -54,13 +53,27 @@ Get-AuthenticodeSignature .\ConvaSL.exe           # SignerCertificate matches th
 
 | Tab | Input | Output |
 |---|---|---|
-| **Auto-Rig** | Unrigged mesh in T- or A-pose (`.glb`, `.gltf`, `.obj`), plus a quadruped beta | Rigged `.dae` for SL upload, or `.glb` |
-| **Convert Rig** | Already-skinned character (Mixamo, VRoid/VRM, Ready Player Me, Unreal, Unity, Rigify…) | Rigged `.dae` / `.glb` with SL bone names and joint positions |
-| **Retarget Anim** | `.bvh` (CMU, Mixamo, Rokoko, Plask, Qavimator…) or an animated `.glb` | SL-ready `.bvh` |
+| **Auto-Rig** | Unrigged mesh in T- or A-pose (`.fbx`, `.glb`, `.gltf`, `.obj`), plus a quadruped beta | Rigged `.dae` for SL upload, or `.glb` |
+| **Convert Rig** | Already-skinned character (Mixamo, VRoid/VRM, Ready Player Me, Unreal, Unity, Rigify…) as `.fbx`, `.glb` or `.gltf` | Rigged `.dae` / `.glb` with SL bone names and joint positions |
+| **Retarget Anim** | `.bvh` (CMU, Mixamo, Rokoko, Plask, QAvimator…), `.fbx` or an animated `.glb` | SL-ready `.bvh` |
 
 Also included: texture-safe polygon reduction for AI meshes, automatic mesh
 repair, LOD files on export, PBR / Legacy material preview and in-SL shape
 previews.
+
+## What's new in 0.2.2
+
+- **FBX opens directly** (binary and ASCII, FBX 6.1-7.7): skeletons, skinned
+  meshes, materials, embedded textures and animation clips from Mixamo, Blender,
+  Maya, 3ds Max, Rokoko, Unreal and Unity.
+- **New floating interface**: the 3D view fills the window, with panels, a step
+  list and a bottom dock over it. The Tab key hides the panels.
+- **Avatar - SL standard body needs no shape file by default.** The character is
+  fitted onto SL's own skeleton, so the uploader preview matches the result.
+  *Body proportions - Character's own* still writes the optional `_shape.xml`.
+- **Retargeting**: Face Forward, Turn result in 90 degree steps, and automatic
+  left/right alignment from the source's hips and shoulders.
+- Soft shadows in the viewport, plus clearer warnings in the console.
 
 ## Feedback
 
