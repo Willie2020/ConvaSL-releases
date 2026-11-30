@@ -10,7 +10,7 @@ private repository, so nothing here is source — just the signed release files.
 |---|---|
 | <img src="screenshots/01-markers.png" width="420" alt="ConvaSL with a human mesh loaded and joint markers placed on the chin, shoulders, elbows, wrists, groin, knees, ankles and toes"> | <img src="screenshots/02-rigged.png" width="420" alt="The Second Life skeleton drawn inside the rigged mesh"> |
 
-Then the shape import and Second Life's own uploader, with the settings ConvaSL asks for:
+Then Second Life's own uploader, with the settings ConvaSL asks for:
 
 <img src="screenshots/03-second-life-upload.png" width="520" alt="Second Life Upload Model dialog, Rigging tab, Include skin weight and Include joint positions ticked">
 
