@@ -8,18 +8,18 @@ private repository, so nothing here is source — just the signed release files.
 
 | Markers placed automatically | Rigged: the SL skeleton inside the mesh |
 |---|---|
-| <img src="screenshots/01-markers.png" width="420" alt="ConvaSL with a human mesh loaded and joint markers placed on the chin, shoulders, elbows, wrists, groin, knees, ankles and toes"> | <img src="screenshots/02-rigged.png" width="420" alt="The Second Life skeleton drawn inside the rigged mesh"> |
+| <img src="screenshots/01-markers.png" width="420" alt="ConvaSL with a human mesh loaded and joint markers placed on the chin, shoulders, elbows, wrists, groin, knees, ankles and toes"> | <img src="screenshots/02-rigged.png" width="420" alt="The rigged character in ConvaSL, with the Second Life skeleton inside the mesh"> |
 
-Then Second Life's own uploader, with the settings ConvaSL asks for:
-
-<img src="screenshots/03-second-life-upload.png" width="520" alt="Second Life Upload Model dialog, Rigging tab, Include skin weight and Include joint positions ticked">
+| Skin weights in colour (right knee selected) | Second Life's own uploader, with the textured preview |
+|---|---|
+| <img src="screenshots/03-weights.png" width="420" alt="ConvaSL showing the skin weights in colour with the right knee bone selected"> | <img src="screenshots/04-second-life-upload.png" width="420" alt="Second Life Upload Model dialog, Rigging tab, Include skin weight ticked, textures visible in the preview"> |
 
 > [!IMPORTANT]
 > **Which export do you need?**
 > **Avatar — SL standard body** (the normal choice) uses SL's own skeleton: tick *Include skin weight* and leave
-> *Include joint positions* **OFF**. Keep **Body proportions › Fit SL skeleton · no shape file** and nothing
+> *Include joint positions* **OFF**. Keep **Body proportions › Fit SL skeleton** and nothing
 > else is needed; the uploader preview and the in-world result match.
-> Pick **Character's own · wear shape** only if the avatar must keep its exact proportions: *Orientation & size*
+> Pick **Own + shape file** only if the avatar must keep its exact proportions: *Orientation & size*
 > → **Fit height** before rigging, then press **Shape .xml…** to save `<name>_shape.xml` next to the `.dae`, and
 > import it in Firestorm (**Edit Shape → Import…**, **Save**).
 > **Avatar — exact size** and **Animesh** carry joint positions: tick *Include skin weight*, *Include joint
@@ -61,19 +61,22 @@ Also included: texture-safe polygon reduction for AI meshes, automatic mesh
 repair, LOD files on export, PBR / Legacy material preview and in-SL shape
 previews.
 
-## What's new in 0.2.2
+## What's new in 0.2.4
 
-- **FBX opens directly** (binary and ASCII, FBX 6.1-7.7): skeletons, skinned
-  meshes, materials, embedded textures and animation clips from Mixamo, Blender,
-  Maya, 3ds Max, Rokoko, Unreal and Unity.
-- **New floating interface**: the 3D view fills the window, with panels, a step
-  list and a bottom dock over it. The Tab key hides the panels.
-- **Avatar - SL standard body needs no shape file by default.** The character is
-  fitted onto SL's own skeleton, so the uploader preview matches the result.
-  *Body proportions - Character's own* still writes the optional `_shape.xml`.
-- **Retargeting**: Face Forward, Turn result in 90 degree steps, and automatic
-  left/right alignment from the source's hips and shoulders.
-- Soft shadows in the viewport, plus clearer warnings in the console.
+- **Textures now reach Second Life.** The `.dae` export writes the diffuse textures
+  next to it and the console tells you to tick *Upload options › Include textures*
+  (plus *Preview controls › Textures*) in SL's uploader; the `.glb` packs them inside.
+- **glTF that arrives facing forward.** *Rigged glTF for SL (.glb)* is written in the
+  axes SL's importer expects, under a single *Avatar* root, so the upload matches the
+  `.dae`. A second button saves a standard glTF for Blender and other engines.
+- **No giants or dwarfs.** *Avatar — SL standard body* keeps the uniform fit inside
+  SL's adult height range (1.70–2.10 m), so one stray marker cannot scale the avatar up.
+- **Calmer panels:** long labels are shortened with “…” (full text in the tooltip)
+  instead of widening the pipeline panel.
+
+From 0.2.2, still in this build: **FBX opens directly** (binary and ASCII, 6.1–7.7),
+the **floating interface**, **Avatar — SL standard body without a shape file**,
+**Face Forward / Turn result** retargeting, and soft shadows.
 
 ## Feedback
 
